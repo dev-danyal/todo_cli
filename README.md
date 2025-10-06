@@ -26,6 +26,6 @@ It focuses on simplicity, safety, and modular design — perfect for learning or
 ## ⚙️ Installation
 
 ```bash
-git clone URL
+git clone git@github.com:dev-danyal/todo_cli.git
 cd todo_cli
 cargo build
