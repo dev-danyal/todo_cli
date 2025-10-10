@@ -10,13 +10,21 @@ pub struct Storage {
 }
 
 impl Storage {
+
     pub fn new() -> Result<Self> {
-        let config_path = config_dir().context("Could not find config directory")?; // danyal@BlackHat:~$ -> my config path
-        let todo_dir = config_path.join("todo_cli"); // todo_dir = danyal@BlackHat/todo_dir:
-        fs::create_dir_all(&todo_dir)?; // creating a folder
-        let file_path = todo_dir.join("tasks.json");
-        Ok(Storage { file_path }) // returns a storage struct with file path tasks.json
+    // 👇 1. If env var is set, use it (for tests)
+    if let Ok(custom_path) = std::env::var("TODO_FILE") {
+        return Ok(Storage { file_path: PathBuf::from(custom_path) });
     }
+
+    // 👇 2. Otherwise, default to ~/.config/todo_cli/tasks.json
+    let config_path = config_dir().context("Could not find config directory")?;
+    let todo_dir = config_path.join("todo_cli");
+    fs::create_dir_all(&todo_dir)?;
+    let file_path = todo_dir.join("tasks.json");
+
+    Ok(Storage { file_path })
+}
 
     pub fn save_tasks(&self, tasks: &Vec<Task>) -> Result<()> {
         let json = serde_json::to_string_pretty(tasks)?; // converting content into Json format

@@ -19,11 +19,3 @@ pub enum Commands {
     // Remove a task
     Remove { id: String },
 }
-
-
-/*
-#[derive(Parser)]: Parse the entire command (e.g., todo add).
-#[derive(Subcommand)]: Parse subcommands (e.g., add, list).
-Commands enum: Lists all possible actions your app supports.
-#[command(subcommand)]: Tells clap to expect subcommands after todo.
-*/

@@ -14,6 +14,18 @@ pub struct TodoApp {
 }
 
 impl TodoApp {
+
+    // Constructor for tests
+    pub fn new_for_test(storage: Storage) -> Self {
+        TodoApp { storage }
+    }
+
+    // Expose storage for tests if needed
+    pub fn storage(&self) -> &Storage {
+        &self.storage
+    }
+
+
     pub fn new() -> Result<Self> {
         let storage = Storage::new()?;
         Ok(TodoApp { storage })
@@ -45,20 +57,6 @@ impl TodoApp {
         println!("Added task: {}", description);
         Ok(())
     }
-
-
-    // fn list_tasks(&self) -> Result<()> {
-    //     let tasks = self.storage.load_tasks()?;
-    //     if tasks.is_empty() {
-    //         println!("No tasks found.");
-    //     } else {
-    //         for task in tasks {
-    //             let status = if task.completed { "[✓]" } else { "[]" };
-    //             println!("{} {} ID: {} Date: {})", status, task.description, task.id, task.created_at.format("%Y-%m-%d %H:%M:%S"));
-    //         }
-    //     }
-    //     Ok(())
-    // }
 
 fn list_tasks(&self) -> Result<()> {
     let tasks = self.storage.load_tasks()?;
